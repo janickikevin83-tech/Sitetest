@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Nova</title>
+  <style>
+    :root { --ink:#25220f; --yellow:#f4df78; --yellow-soft:#fff5b8; --white:#fffdf7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--yellow); }
+    nav { height:88px; max-width:1180px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-size:22px; font-weight:900; }
+    nav a { color:var(--ink); text-decoration:none; margin-left:28px; font-weight:700; font-size:14px; }
+    .hero { min-height:calc(100vh - 88px); max-width:1180px; margin:auto; padding:48px 24px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:32px; }
+    .intro h1 { max-width:600px; margin:0 0 24px; font-size:clamp(58px,7vw,100px); line-height:.86; letter-spacing:-6px; }
+    .intro h1 span { color:var(--white); }
+    .intro p { max-width:520px; font-size:19px; line-height:1.6; }
+    .buttons { margin-top:32px; }
+    .button { display:inline-block; padding:16px 24px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--white); text-decoration:none; font-weight:800; margin-right:10px; transition:.2s; }
+    .button:hover { transform:translateY(-3px); }
+    .button.secondary { background:var(--white); color:var(--ink); }
+    .panel { background:var(--white); border:2px solid var(--ink); border-radius:28px; padding:22px; box-shadow:10px 10px 0 var(--ink); }
+    .panel-title { margin:0 0 18px; font-size:32px; letter-spacing:-1.5px; }
+    details { border-top:2px solid var(--ink); }
+    details:last-child { border-bottom:2px solid var(--ink); }
+    summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:18px 4px; font-size:17px; font-weight:900; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; width:34px; height:34px; border:2px solid var(--ink); border-radius:50%; display:grid; place-items:center; background:var(--yellow-soft); }
+    details[open] summary::after { content:"−"; }
+    details p { margin:0; padding:0 48px 18px 4px; line-height:1.55; color:#625e43; }
+    @media (max-width:760px) { nav a{display:none;} .hero{grid-template-columns:1fr;padding-top:35px;} .intro h1{font-size:64px;letter-spacing:-4px;} .panel{margin-top:14px;} }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">NOVA®</div>
+    <div><a href="#projets">Projets</a><a href="#studio">Studio</a><a href="#contact">Contact</a></div>
+  </nav>
+  <main class="hero">
+    <section class="intro">
+      <h1>Des idées qui <span>bougent.</span></h1>
+      <p>Nous créons des identités vivantes et des expériences digitales qui donnent envie de regarder, d’écouter et d’agir.</p>
+      <div class="buttons"><a class="button" href="#projets">Voir nos projets</a><a class="button secondary" href="#contact">Nous contacter</a></div>
+    </section>
+
+    <section class="panel" id="projets">
+      <h2 class="panel-title">Notre offre</h2>
+      <details>
+        <summary>Identité visuelle</summary>
+        <p>Logotype, palette, typographie et création d’un univers de marque cohérent.</p>
+      </details>
+      <details>
+        <summary>Direction artistiques</summary>
+        <p>Conception créative pour vos campagnes, réseaux sociaux et supports éditoriaux.</p>
+      </details>
+      <details>
+        <summary>ta mère la pute</summary>
+        <p>Sites web expressifs, pages interactives et expériences pensées pour tous les écrans.</p>
+      </details>
+      <details>
+        <summary>Accompagnement</summary>
+        <p>Conseil, ateliers et suivi pour faire grandir votre marque sur la durée.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
