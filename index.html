@@ -3,65 +3,317 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAITE</title>
+  <meta name="theme-color" content="#f3f0e9">
+  <meta name="description" content="Découvrez l'univers de GAITE Miriam, artiste contemporaine inspirée par les paysages marins et les matières naturelles.">
+  <title>GAITE Miriam — Artiste contemporaine</title>
   <style>
-    :root { --ink:#25220f; --yellow:#f4df78; --yellow-soft:#fff5b8; --white:#fffdf7; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--yellow); }
-    nav { height:88px; max-width:1180px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; }
-    .logo { font-size:22px; font-weight:900; }
-    nav a { color:var(--ink); text-decoration:none; margin-left:28px; font-weight:700; font-size:14px; }
-    .hero { min-height:calc(100vh - 88px); max-width:1180px; margin:auto; padding:48px 24px; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:32px; }
-    .intro h1 { max-width:600px; margin:0 0 24px; font-size:clamp(58px,7vw,100px); line-height:.86; letter-spacing:-6px; }
-    .intro h1 span { color:var(--white); }
-    .intro p { max-width:520px; font-size:19px; line-height:1.6; }
-    .buttons { margin-top:32px; }
-    .button { display:inline-block; padding:16px 24px; border:2px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--white); text-decoration:none; font-weight:800; margin-right:10px; transition:.2s; }
-    .button:hover { transform:translateY(-3px); }
-    .button.secondary { background:var(--white); color:var(--ink); }
-    .panel { background:var(--white); border:2px solid var(--ink); border-radius:28px; padding:22px; box-shadow:10px 10px 0 var(--ink); }
-    .panel-title { margin:0 0 18px; font-size:32px; letter-spacing:-1.5px; }
-    details { border-top:2px solid var(--ink); }
-    details:last-child { border-bottom:2px solid var(--ink); }
-    summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:18px 4px; font-size:17px; font-weight:900; }
-    summary::-webkit-details-marker { display:none; }
-    summary::after { content:"+"; width:34px; height:34px; border:2px solid var(--ink); border-radius:50%; display:grid; place-items:center; background:var(--yellow-soft); }
-    details[open] summary::after { content:"−"; }
-    details p { margin:0; padding:0 48px 18px 4px; line-height:1.55; color:#625e43; }
-    @media (max-width:760px) { nav a{display:none;} .hero{grid-template-columns:1fr;padding-top:35px;} .intro h1{font-size:64px;letter-spacing:-4px;} .panel{margin-top:14px;} }
+    :root {
+      color-scheme: light;
+      --paper: #f3f0e9;
+      --paper-deep: #e8e3d9;
+      --ink: #252a2a;
+      --muted: #656a67;
+      --rust: #9c6846;
+      --line: rgba(37, 42, 42, .2);
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .topbar {
+      width: min(1320px, 100%);
+      min-height: 82px;
+      margin: 0 auto;
+      padding: 0 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 24px;
+      letter-spacing: .04em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 34px; }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--rust); }
+
+    .hero {
+      width: min(1320px, 100%);
+      min-height: 640px;
+      margin: 0 auto;
+      padding: 68px 6vw 86px;
+      display: grid;
+      grid-template-columns: .82fr 1.18fr;
+      align-items: center;
+      gap: 7vw;
+    }
+    .eyebrow {
+      margin: 0 0 25px;
+      color: var(--rust);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 520px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(54px, 7vw, 94px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .96;
+    }
+    h1 span { display: block; }
+    .hero-copy {
+      max-width: 400px;
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.7;
+    }
+    .hero-link {
+      display: inline-block;
+      margin-top: 32px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .hero-link:hover { color: var(--rust); border-color: var(--rust); }
+    .hero-art {
+      position: relative;
+      margin: 0;
+      height: min(62vw, 590px);
+      min-height: 390px;
+      background: var(--paper-deep);
+    }
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-art figcaption {
+      position: absolute;
+      right: 0;
+      bottom: -28px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .works {
+      padding: 100px 6vw 112px;
+      background: var(--paper-deep);
+    }
+    .section-heading {
+      width: min(1120px, 100%);
+      margin: 0 auto 42px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .section-heading .eyebrow { margin-bottom: 12px; }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+    .section-note {
+      max-width: 280px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .gallery {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 48px 28px;
+      align-items: start;
+    }
+    .artwork { margin: 0; }
+    .artwork:nth-child(2) { margin-top: 90px; }
+    .artwork img {
+      width: 100%;
+      height: 390px;
+      display: block;
+      object-fit: cover;
+      background: var(--paper);
+    }
+    .artwork:nth-child(2) img { height: 490px; object-position: center; }
+    .artwork:nth-child(3) img {
+      height: 500px;
+      object-fit: contain;
+      background: #e8e5de;
+    }
+    .artwork:nth-child(4) img {
+      height: 390px;
+      object-fit: contain;
+      background: #e8e5de;
+    }
+    .artwork figcaption {
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .artwork figcaption span:first-child { color: var(--ink); }
+
+    .approach {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      padding: 112px 6vw 120px;
+      text-align: center;
+    }
+    .approach .eyebrow { margin-bottom: 22px; }
+    .approach h2 { max-width: 760px; margin: 0 auto; line-height: 1.12; }
+    .approach-copy {
+      max-width: 640px;
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    footer {
+      min-height: 100px;
+      padding: 24px 6vw;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    footer a { text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .topbar { min-height: 72px; padding: 0 22px; }
+      .wordmark { font-size: 21px; }
+      .nav-links { gap: 18px; }
+      .nav-links a { font-size: 9px; }
+      .hero {
+        min-height: auto;
+        padding: 62px 22px 72px;
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+      h1 { font-size: clamp(58px, 15vw, 82px); }
+      .hero-art { height: 105vw; min-height: 300px; max-height: 520px; }
+      .works { padding: 76px 22px 84px; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
+      .gallery { grid-template-columns: 1fr; gap: 34px; }
+      .artwork:nth-child(2) { margin-top: 0; }
+      .artwork img,
+      .artwork:nth-child(2) img,
+      .artwork:nth-child(3) img,
+      .artwork:nth-child(4) img { height: min(112vw, 500px); }
+      .approach { padding: 82px 22px 88px; }
+      .approach-copy { font-size: 16px; }
+      footer { padding: 22px; }
+    }
+    @media (max-width: 380px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { letter-spacing: .07em; }
+    }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="logo">GAITE</div>
-    <div><a href="#projets">Projets</a><a href="#studio">Studio</a><a href="#contact">Contact</a></div>
-  </nav>
-  <main class="hero">
-    <section class="intro">
-      <h1>Des idées qui <span>bougent.</span></h1>
-      <p>Nous créons des identités vivantes et des expériences digitales qui donnent envie de regarder, d’écouter et d’agir.</p>
-      <div class="buttons"><a class="button" href="#projets">Voir nos projets</a><a class="button secondary" href="#contact">Nous contacter</a></div>
+  <header class="topbar">
+    <a class="wordmark" href="#accueil" aria-label="GAITE Miriam, accueil">GAITE Miriam</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#oeuvres">Œuvres</a>
+      <a href="#demarche">Démarche</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div>
+        <p class="eyebrow">Artiste contemporaine</p>
+        <h1>GAITE <span>Miriam</span></h1>
+        <p class="hero-copy">Entre mer et terre, une exploration sensible des matières, des lignes et du vivant.</p>
+        <a class="hero-link" href="#oeuvres">Découvrir les œuvres <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(1).png" alt="Peinture texturée aux herbiers et aux tons de terre, de bleu et de gris">
+        <figcaption>Peinture et matières naturelles</figcaption>
+      </figure>
     </section>
 
-    <section class="panel" id="projets">
-      <h2 class="panel-title">Notre offre</h2>
-      <details>
-        <summary>Identité visuelle</summary>
-        <p>Logotype, palette, typographie et création d’un univers de marque cohérent.</p>
-      </details>
-      <details>
-        <summary>Direction artistiques</summary>
-        <p>Conception créative pour vos campagnes, réseaux sociaux et supports éditoriaux.</p>
-      </details>
-      <details>
-        <summary>ta mère la pute</summary>
-        <p>Sites web expressifs, pages interactives et expériences pensées pour tous les écrans.</p>
-      </details>
-      <details>
-        <summary>Accompagnement</summary>
-        <p>Conseil, ateliers et suivi pour faire grandir votre marque sur la durée.</p>
-      </details>
+    <section class="works" id="oeuvres">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Sélection</p>
+          <h2>Œuvres</h2>
+        </div>
+        <p class="section-note">Traces végétales, gestes et matières recueillies composent un paysage à la frontière du terrestre et du marin.</p>
+      </div>
+      <div class="gallery">
+        <figure class="artwork">
+          <img src="dossier%20artistique%20entre%20Mer%20et%20terre.png" alt="Diptyque abstrait évoquant les herbiers sous-marins, réalisé en peinture, collage, encres et ficelles" loading="lazy">
+          <figcaption><span>Lignes marines</span><span>Peinture · collage · fibres</span></figcaption>
+        </figure>
+        <figure class="artwork">
+          <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(2).png" alt="Sculpture circulaire composée de branches et de fils entrelacés" loading="lazy">
+          <figcaption><span>Assemblage végétal</span><span>Sculpture</span></figcaption>
+        </figure>
+        <figure class="artwork">
+          <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(3).png" alt="Sculpture suspendue faite de fils sombres, sur fond clair" loading="lazy">
+          <figcaption><span>Forme suspendue</span><span>Fils et matières</span></figcaption>
+        </figure>
+        <figure class="artwork">
+          <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(1).png" alt="Peinture de végétation aux teintes minérales et rouille" loading="lazy">
+          <figcaption><span>Herbier de terre</span><span>Peinture</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="approach" id="demarche">
+      <p class="eyebrow">La démarche</p>
+      <h2>Les mouvements du paysage deviennent matière.</h2>
+      <p class="approach-copy">Inspirée par les herbiers de posidonie observés dans le golfe de Saint-Tropez, GAITE Miriam prolonge les rythmes du paysage marin par la peinture, le collage, les encres, les fibres et les ficelles.</p>
     </section>
   </main>
+
+  <footer>
+    <a href="#accueil">GAITE Miriam</a>
+    <span>Artiste contemporaine</span>
+  </footer>
 </body>
 </html>
