@@ -138,7 +138,6 @@
       width: 90%;
       height: 90%;
       object-fit: contain;
-      box-shadow: 0 16px 35px rgba(36, 39, 37, .16);
     }
     .artwork-photo--painting {
       background:
@@ -163,15 +162,11 @@
     .artwork-frame--diptych {
       width: min(94%, 820px);
       height: auto;
-      aspect-ratio: 1.8;
+      aspect-ratio: 2 / 1;
       padding: 10px;
-      overflow: hidden;
     }
     .artwork-frame--diptych img {
-      object-fit: cover;
-      object-position: left top;
-      transform: scale(1.2);
-      transform-origin: left top;
+      object-fit: contain;
     }
     .artwork:hover .artwork-photo img { filter: contrast(.96) brightness(.99); }
     .artwork figcaption {
@@ -371,7 +366,7 @@
           <figure class="artwork">
             <div class="artwork-photo artwork-photo--painting">
               <div class="artwork-frame artwork-frame--diptych">
-                <img src="dossier%20artistique%20entre%20Mer%20et%20terre.png" alt="Diptyque peint aux lignes végétales bleues et grises, inspiré des herbiers sous-marins" loading="lazy">
+                <img src="lignes-marines-diptyque.png" alt="Diptyque peint aux lignes végétales bleues et grises, inspiré des herbiers sous-marins" loading="lazy">
               </div>
             </div>
             <figcaption><span>Lignes marines</span><span>Peinture · collage · fibres</span></figcaption>
