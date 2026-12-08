@@ -129,13 +129,18 @@
       background: #e5e1d6;
     }
     .artwork-photo--sculpture {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background:
         radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.9), transparent 68%),
         linear-gradient(135deg, #e8e4da, #d6d1c5);
     }
     .artwork-photo--sculpture img {
-      width: 90%;
-      height: 90%;
+      width: auto;
+      height: auto;
+      max-width: 90%;
+      max-height: 90%;
       object-fit: contain;
     }
     .artwork-photo--painting {
