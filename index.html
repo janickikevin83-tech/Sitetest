@@ -123,19 +123,6 @@
       text-transform: uppercase;
     }
 
-    .works {
-      padding: 100px 6vw 112px;
-      background: var(--paper-deep);
-    }
-    .section-heading {
-      width: min(1120px, 100%);
-      margin: 0 auto 42px;
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .section-heading .eyebrow { margin-bottom: 12px; }
     h2 {
       margin: 0;
       font-family: var(--serif);
@@ -143,53 +130,6 @@
       font-weight: 400;
       letter-spacing: -.04em;
     }
-    .section-note {
-      max-width: 280px;
-      margin: 0 0 5px;
-      color: var(--muted);
-      font-family: var(--serif);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-    .gallery {
-      width: min(1120px, 100%);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 48px 28px;
-      align-items: start;
-    }
-    .artwork { margin: 0; }
-    .artwork:nth-child(2) { margin-top: 90px; }
-    .artwork img {
-      width: 100%;
-      height: 390px;
-      display: block;
-      object-fit: cover;
-      background: var(--paper);
-    }
-    .artwork:nth-child(2) img { height: 490px; object-position: center; }
-    .artwork:nth-child(3) img {
-      height: 500px;
-      object-fit: contain;
-      background: #e8e5de;
-    }
-    .artwork:nth-child(4) img {
-      height: 390px;
-      object-fit: contain;
-      background: #e8e5de;
-    }
-    .artwork figcaption {
-      padding-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .artwork figcaption span:first-child { color: var(--ink); }
 
     .approach {
       width: min(1000px, 100%);
@@ -235,14 +175,6 @@
       }
       h1 { font-size: clamp(58px, 15vw, 82px); }
       .hero-art { height: 105vw; min-height: 300px; max-height: 520px; }
-      .works { padding: 76px 22px 84px; }
-      .section-heading { align-items: start; flex-direction: column; margin-bottom: 30px; }
-      .gallery { grid-template-columns: 1fr; gap: 34px; }
-      .artwork:nth-child(2) { margin-top: 0; }
-      .artwork img,
-      .artwork:nth-child(2) img,
-      .artwork:nth-child(3) img,
-      .artwork:nth-child(4) img { height: min(112vw, 500px); }
       .approach { padding: 82px 22px 88px; }
       .approach-copy { font-size: 16px; }
       footer { padding: 22px; }
@@ -257,7 +189,7 @@
   <header class="topbar">
     <a class="wordmark" href="#accueil" aria-label="GAITE Miriam, accueil">GAITE Miriam</a>
     <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#oeuvres">Œuvres</a>
+      <a href="page2.html">Œuvres</a>
       <a href="#demarche">Démarche</a>
     </nav>
   </header>
@@ -268,44 +200,12 @@
         <p class="eyebrow">Artiste contemporaine</p>
         <h1>GAITE <span>Miriam</span></h1>
         <p class="hero-copy">Entre mer et terre, une exploration sensible des matières, des lignes et du vivant.</p>
-        <a class="hero-link" href="#oeuvres">Découvrir les œuvres <span aria-hidden="true">↘</span></a>
+        <a class="hero-link" href="page2.html">Découvrir les œuvres <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="hero-art">
         <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(1).png" alt="Peinture texturée aux herbiers et aux tons de terre, de bleu et de gris">
         <figcaption>Peinture et matières naturelles</figcaption>
       </figure>
-    </section>
-
-    <section class="works" id="oeuvres">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Sélection</p>
-          <h2>Œuvres</h2>
-        </div>
-        <p class="section-note">Traces végétales, gestes et matières recueillies composent un paysage à la frontière du terrestre et du marin.</p>
-      </div>
-      <div class="gallery">
-        <figure class="artwork">
-          <img src="dossier%20artistique%20entre%20Mer%20et%20terre.png" alt="Diptyque abstrait évoquant les herbiers sous-marins, réalisé en peinture, collage, encres et ficelles" loading="lazy">
-          <figcaption><span>Lignes marines</span><span>Peinture · collage · fibres</span></figcaption>
-        </figure>
-        <figure class="artwork">
-          <img src="dossier%20artistique%20entre%20Mer%20et%20terre(4).png" alt="Deux panneaux abstraits superposés composent un diptyque inspiré des herbiers sous-marins. Des lignes ondulantes bleu marine, des matières organiques et des touches de fibres créent un paysage végétal calme sur un fond clair." loading="lazy">
-          <figcaption><span>Lignes marines</span><span>Peinture · collage · fibres</span></figcaption>
-        </figure>
-        <figure class="artwork">
-          <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(2).png" alt="Sculpture circulaire composée de branches et de fils entrelacés" loading="lazy">
-          <figcaption><span>Assemblage végétal</span><span>Sculpture</span></figcaption>
-        </figure>
-        <figure class="artwork">
-          <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(3).png" alt="Sculpture suspendue faite de fils sombres, sur fond clair" loading="lazy">
-          <figcaption><span>Forme suspendue</span><span>Fils et matières</span></figcaption>
-        </figure>
-        <figure class="artwork">
-          <img src="dossier%20artistique%20entre%20Mer%20et%20terre%20(1).png" alt="Peinture de végétation aux teintes minérales et rouille" loading="lazy">
-          <figcaption><span>Herbier de terre</span><span>Peinture</span></figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="approach" id="demarche">
